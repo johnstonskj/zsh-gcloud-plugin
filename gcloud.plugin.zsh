@@ -15,12 +15,9 @@
 # * **GCLOUD_SDK_HOME**: The root directory for the SDK installation.
 #
 
-###################################################################################################
-# @section Lifecycle
-# @description Plugin lifecycle functions.
-#
+zplugins_declare_plugin_dependencies mise brew shlog
 
-@zplugins_declare_plugin_dependencies mise brew shlog
+typeset -g GCLOUD_SDK_HOME
 
 #
 # @description
@@ -40,15 +37,15 @@ gcloud_plugin_init() {
     builtin setopt extended_glob warn_create_global typeset_silent no_short_loops rc_quotes no_auto_pushd
 
     # Save and export any additional environment variables here.
-    @zplugins_envvar_save gcloud GCLOUD_SDK_HOME
+    zplugins_envvar_save gcloud GCLOUD_SDK_HOME
 
     local cask_path="$(homebrew_cask_prefix gcloud-cli)"
 
     if [[ -n "${cask_path}" ]]; then
-        typeset -g GCLOUD_SDK_HOME="${cask_path}/latest/google-cloud-sdk"
+        GCLOUD_SDK_HOME="${cask_path}/latest/google-cloud-sdk"
 
         if [[ -d "${GCLOUD_SDK_HOME}/bin" ]]; then
-            @zplugins_add_to_path gcloud "${GCLOUD_SDK_HOME}/bin"
+            zplugins_add_to_path gcloud "${GCLOUD_SDK_HOME}/bin"
         else
             log_error "zsh-gcloud: no 'bin' directory found in gcloud-cli cask."
             return 1
@@ -79,5 +76,5 @@ gcloud_plugin_unload() {
     builtin emulate -L zsh
 
     # Reset global environment variables.
-    @zplugins_envvar_restore gcloud GCLOUD_SDK_HOME
+    zplugins_envvar_restore gcloud GCLOUD_SDK_HOME
 }
