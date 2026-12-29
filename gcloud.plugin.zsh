@@ -8,14 +8,19 @@
 #
 # @description
 #
-# Long description TBD.
+# set the `GCLOUD_SDK_HOME` environment variable if the `gcloud-cli` formula is
+# installed, then add to `PATH`, and add completions.
 #
 # ### Public Variables
 #
 # * **GCLOUD_SDK_HOME**: The root directory for the SDK installation.
 #
 
-zplugins_declare_plugin_dependencies mise brew shlog
+zplugins_declare_plugin_dependencies gcloud brew shlog
+
+typeset -gi EC_SUCCESS
+typeset -gi EC_NOT_FOUND_ERROR
+typeset -gi EC_NOT_INSTALLED_ERROR
 
 typeset -g GCLOUD_SDK_HOME
 
@@ -48,7 +53,7 @@ gcloud_plugin_init() {
             zplugins_add_to_path gcloud "${GCLOUD_SDK_HOME}/bin"
         else
             log_error "zsh-gcloud: no 'bin' directory found in gcloud-cli cask."
-            return 1
+            return ${EC_NOT_FOUND_ERROR}
         fi
 
         if [[ -f "${GCLOUD_SDK_HOME}/completion.zsh.inc" ]]; then
@@ -56,10 +61,10 @@ gcloud_plugin_init() {
         else
             log_warning "zsh-gcloud: no 'completion.zsh.inc' found found in gcloud-cli cask."
         fi
-        return 0
+        return ${EC_SUCCESS}
     else
         log_error "zsh-gcloud: the Homebrew cask 'gcloud-cli' does not seem to be installed."
-        return 2
+        return ${EC_NOT_INSTALLED_ERROR}
     fi
 }
 
