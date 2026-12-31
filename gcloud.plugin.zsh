@@ -16,7 +16,7 @@
 # * **GCLOUD_SDK_HOME**: The root directory for the SDK installation.
 #
 
-zplugins_declare_plugin_dependencies gcloud brew shlog
+zplugins_declare_plugin_dependencies gcloud brew
 
 typeset -gi EC_SUCCESS
 typeset -gi EC_NOT_FOUND_ERROR
